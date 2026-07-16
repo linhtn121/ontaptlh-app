@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Toán, Lý, Hoá — Quyền riêng tư & Hỗ trợ</title>
+<style>
+  :root {
+    --bg: #F5F8FF;
+    --surface: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #55607A;
+    --faint: #8A94AD;
+    --line: #E2E8F5;
+    --accent: #2F6BFF;
+    --accent-soft: #EAF0FF;
+    --toan: #2F6BFF;
+    --ly: #7A5AF8;
+    --hoa: #12A594;
+    --radius: 16px;
+    --maxw: 720px;
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #131C30;
+      --ink: #EAF0FF;
+      --muted: #A6B2CC;
+      --faint: #6B7794;
+      --line: #22304C;
+      --accent: #6E9BFF;
+      --accent-soft: #17233D;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F5F8FF; --surface: #FFFFFF; --ink: #0F172A; --muted: #55607A;
+    --faint: #8A94AD; --line: #E2E8F5; --accent: #2F6BFF; --accent-soft: #EAF0FF;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1120; --surface: #131C30; --ink: #EAF0FF; --muted: #A6B2CC;
+    --faint: #6B7794; --line: #22304C; --accent: #6E9BFF; --accent-soft: #17233D;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .badge {
+    display: inline-flex; gap: 4px; align-items: center;
+    font-family: var(--sans);
+    font-size: 13px; font-weight: 600; letter-spacing: .04em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .badge b { color: var(--toan); }
+  .badge b:nth-child(2) { color: var(--ly); }
+  .badge b:nth-child(3) { color: var(--hoa); }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(30px, 6vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 14px;
+  }
+  .lede { font-size: 18px; color: var(--muted); max-width: 56ch; margin: 0; }
+
+  nav.toc {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 28px;
+  }
+  nav.toc a {
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: border-color .15s ease;
+  }
+  nav.toc a:hover { border-color: var(--accent); }
+  nav.toc a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  main { padding: 8px 0 72px; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+  .eyebrow {
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--faint);
+    margin: 0 0 6px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(24px, 4vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    scroll-margin-top: 24px;
+  }
+  h3 { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; color: var(--ink); }
+  section p { color: var(--muted); }
+  strong { color: var(--ink); font-weight: 650; }
+
+  ul { margin: 0 0 14px; padding: 0; list-style: none; }
+  ul li {
+    position: relative; padding-left: 26px; margin-bottom: 10px;
+    color: var(--muted);
+  }
+  ul li::before {
+    content: ""; position: absolute; left: 4px; top: 10px;
+    width: 7px; height: 7px; border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 18px 0;
+  }
+  .contact {
+    display: flex; flex-wrap: wrap; gap: 8px 28px;
+    align-items: baseline;
+  }
+  .contact .k { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--faint); }
+  .contact a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .contact a:hover { text-decoration: underline; }
+
+  .note {
+    font-size: 14px; color: var(--faint);
+    display: flex; gap: 8px; align-items: center;
+    margin-top: 10px;
+  }
+  footer {
+    padding: 32px 0 56px; text-align: center;
+    color: var(--faint); font-size: 13px;
+  }
+  footer .dot { color: var(--line); margin: 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="badge"><b>Toán</b> · <b>Lý</b> · <b>Hoá</b></div>
+    <h1>Ôn tập Toán, Lý, Hoá</h1>
+    <p class="lede">Ứng dụng học tập giúp ôn luyện ba môn Toán, Vật lý và Hoá học ngay trên điện thoại — hoạt động ngoại tuyến, không thu thập dữ liệu.</p>
+    <nav class="toc">
+      <a href="#privacy">Chính sách quyền riêng tư</a>
+      <a href="#support">Hỗ trợ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="privacy">
+      <p class="eyebrow">Chính sách quyền riêng tư</p>
+      <h2>Chúng tôi không thu thập dữ liệu của bạn</h2>
+      <p>Ứng dụng <strong>Ôn tập Toán, Lý, Hoá</strong> được thiết kế để hoạt động hoàn toàn trên thiết bị của bạn. Chúng tôi <strong>không thu thập, không lưu trữ trên máy chủ và không chia sẻ</strong> bất kỳ thông tin cá nhân nào.</p>
+
+      <h3>Dữ liệu trên thiết bị</h3>
+      <ul>
+        <li>Tiến độ học tập và nội dung được lưu <strong>cục bộ</strong> trên thiết bị của bạn (cơ sở dữ liệu trong máy).</li>
+        <li>Dữ liệu này không được gửi đi đâu và sẽ bị xoá khi bạn gỡ ứng dụng.</li>
+      </ul>
+
+      <h3>Không tài khoản, không theo dõi</h3>
+      <ul>
+        <li>Không yêu cầu đăng ký hay đăng nhập tài khoản.</li>
+        <li>Không dùng công cụ phân tích (analytics), không quảng cáo, không mã theo dõi của bên thứ ba.</li>
+        <li>Không truy cập danh bạ, vị trí, ảnh hay micro của bạn.</li>
+      </ul>
+
+      <h3>Thông báo</h3>
+      <p>Nếu bạn cho phép, ứng dụng có thể gửi <strong>thông báo nhắc học</strong> ngay trên thiết bị. Đây là thông báo cục bộ; chúng tôi không nhận được thông tin nào từ việc này. Bạn có thể tắt bất cứ lúc nào trong phần Cài đặt của điện thoại.</p>
+
+      <h3>Trẻ em</h3>
+      <p>Ứng dụng phù hợp cho mọi lứa tuổi và không thu thập dữ liệu từ bất kỳ ai, bao gồm cả trẻ em.</p>
+
+      <h3>Thay đổi chính sách</h3>
+      <p>Mọi cập nhật đối với chính sách này sẽ được đăng tại trang này. Nếu có thắc mắc, vui lòng liên hệ qua email bên dưới.</p>
+    </section>
+
+    <section id="support">
+      <p class="eyebrow">Hỗ trợ</p>
+      <h2>Cần trợ giúp? Liên hệ với chúng tôi</h2>
+      <p>Chúng tôi luôn sẵn sàng hỗ trợ về nội dung, lỗi kỹ thuật hoặc góp ý cải thiện ứng dụng. Cách nhanh nhất là gửi email — chúng tôi thường phản hồi trong vòng 1–2 ngày làm việc.</p>
+
+      <div class="card">
+        <div class="contact">
+          <span class="k">Email</span>
+          <a href="mailto:linhtn121@gmail.com">linhtn121@gmail.com</a>
+        </div>
+        <div class="contact" style="margin-top:12px">
+          <span class="k">Nhà phát triển</span>
+          <span>Linh</span>
+        </div>
+      </div>
+
+      <h3>Câu hỏi thường gặp</h3>
+      <ul>
+        <li><strong>Ứng dụng có cần Internet không?</strong> Không — bạn có thể học hoàn toàn ngoại tuyến.</li>
+        <li><strong>Tôi có mất tiến độ khi đổi máy không?</strong> Dữ liệu lưu trên thiết bị, nên tiến độ gắn với máy bạn đang dùng.</li>
+        <li><strong>Làm sao tắt thông báo nhắc học?</strong> Vào Cài đặt điện thoại → Thông báo → Ôn tập Toán, Lý, Hoá.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Linh</span>
+    <span class="dot">·</span>
+    <span>Cập nhật lần cuối: 16/07/2026</span>
+  </footer>
+</div>
+</body></html>
